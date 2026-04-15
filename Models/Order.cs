@@ -2,12 +2,15 @@ namespace WebStore.Models;
 
 public class Order
 {
-    public int Id;
-    public DateTime OrderDate;
-    public decimal TotalPrice;
-    public List<Product> Products;
-    public Client client;
-    public int ClientId;
+    public int Id { get; set; }
+    
+    public DateTime OrderDate { get; set; }
+    
+    public decimal TotalPrice { get; set; }
+    
+    public List<OrderItems> OerderItems { get; set; }
+    public Client client { get; set; }
+    public int ClientId{ get; set; }
     
     
     
