@@ -1,9 +1,13 @@
 using System.Data.Common;
+using System.Reflection.Metadata.Ecma335;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using WebStore.Controllers;
 using WebStore.Data;
+using WebStore.Extensions;
 using WebStore.Models;
+using WebStore.ViewModels;
 
 
 [ApiController]
@@ -17,12 +21,13 @@ public class ClientController : ControllerBase
     {
         try
         {
+
             var clients = await context.Clients.ToListAsync();
-            return Ok(clients);
+            return Ok(new ResultDTO<List<Client>>(clients));
         }
         catch (Exception e)
         {
-            return StatusCode(500, "falha interna no servidor");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
     }
 
@@ -31,12 +36,12 @@ public class ClientController : ControllerBase
     {
         try
         {
-            var clients = await context.Clients.FirstOrDefaultAsync(x => x.Id == id);
-            return Ok(clients);
+            var client = await context.Clients.FirstOrDefaultAsync(x => x.Id == id);
+            return Ok(new ResultDTO<Client>(client));
         }
         catch (Exception e)
         {
-            return StatusCode(500, "falha interna no servidor");
+           return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
 
     }
@@ -45,21 +50,30 @@ public class ClientController : ControllerBase
 
 
     [HttpPost("v1/clients/")]
-    public async Task<IActionResult> PostAsync([FromBody] Client model, [FromServices] DataContext context)
+    public async Task<IActionResult> PostAsync([FromBody] EditorClientDTO model, [FromServices] DataContext context)
     {
         try
         {
-            await context.Clients.AddAsync(model);
+            Client client = new Client
+            {
+                Id = 0,
+                Orders = [],
+                Name = model.Name,
+                age = model.age
+            };
+
+            await context.Clients.AddAsync(client);
             await context.SaveChangesAsync();
-            return Created($"v1/clients/{model.Id}", model);
+             
+            return Created($"v1/clients/{client.Id}", new ResultDTO<Client>(client));
         }
         catch (DbUpdateException e)
         {
-            return StatusCode(500, "05EX09 - não foi possível realizar o cadastro");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
-        catch (Exception e)
+        catch
         {
-            return StatusCode(500, "05EX10 - Falha interna no servidor");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
     }
 
@@ -79,15 +93,15 @@ public class ClientController : ControllerBase
 
             context.Clients.Update(client);
             await context.SaveChangesAsync();
-            return Ok(client);
+            return Ok(new ResultDTO<Client>(client));
         }
-        catch (DbUpdateException e)
+         catch (DbUpdateException e)
         {
-            return StatusCode(500, "05EX09 - não foi possível atualizar o usuário");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
-        catch (Exception e)
+        catch
         {
-            return StatusCode(500, "05EX10 - Falha interna no servidor");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
     }
 
@@ -105,15 +119,15 @@ public class ClientController : ControllerBase
             context.Clients.Remove(client);
             await context.SaveChangesAsync();
 
-            return Ok(client);
+             return Ok(new ResultDTO<Client>(client));
         }
-        catch (DbUpdateException e)
+          catch (DbUpdateException e)
         {
-            return StatusCode(500, "05EX15 - não foi possível excluir o usuário");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
-        catch (Exception e)
+        catch
         {
-            return StatusCode(500, "05EX16 - Falha interna no servidor");
+            return StatusCode(500, new ResultDTO<Client>(ModelState.GetErrors()));
         }
     }
 

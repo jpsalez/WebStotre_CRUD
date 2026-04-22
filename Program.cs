@@ -3,8 +3,9 @@
 
 var builder = WebApplication.CreateBuilder();
 
-
-builder.Services.AddControllers();
+// implementar o resultViewModel -- com intuito de padronizar;
+builder.Services.AddControllers().
+ConfigureApiBehaviorOptions(options => options.SuppressModelStateInvalidFilter = true); // tira a validação automatica do valid state; obrigatoria implementação manual;
 builder.Services.AddDbContext<DataContext>();
 
 
