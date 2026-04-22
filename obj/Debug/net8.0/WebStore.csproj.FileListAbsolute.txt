@@ -112,14 +112,8 @@
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.AssemblyInfoInputs.cache
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.AssemblyInfo.cs
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.csproj.CoreCompileInputs.cache
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.sourcelink.json
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.csproj.CopyComplete
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.dll
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/refint/WebStore.dll
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.pdb
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.genruntimeconfig.cache
-/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/ref/WebStore.dll
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.MvcApplicationPartsAssemblyInfo.cache
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.sourcelink.json
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/staticwebassets.build.json
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/staticwebassets.development.json
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/staticwebassets/msbuild.WebStore.Microsoft.AspNetCore.StaticWebAssets.props
@@ -128,3 +122,9 @@
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.WebStore.props
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/staticwebassets.pack.json
 /home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/scopedcss/bundle/WebStore.styles.css
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.csproj.CopyComplete
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.dll
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/refint/WebStore.dll
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.pdb
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/WebStore.genruntimeconfig.cache
+/home/jpsales/RiderProjects/WebStore/WebStore/obj/Debug/net8.0/ref/WebStore.dll
